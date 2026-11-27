@@ -40,17 +40,17 @@ public class TritechDaqPlugin implements PamPluginInterface {
 
 	@Override
 	public String getVersion() {
-		return "2.01";
+		return "3.1";
 	}
 
 	@Override
 	public String getPamVerDevelopedOn() {
-		return "2.02.18";
+		return "2.03.00";
 	}
 
 	@Override
 	public String getPamVerTestedOn() {
-		return "2.02.18";
+		return "2.03.00";
 	}
 
 	@Override
