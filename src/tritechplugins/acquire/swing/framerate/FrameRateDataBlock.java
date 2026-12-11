@@ -29,4 +29,5 @@ public class FrameRateDataBlock extends PamDataBlock<FrameRateDataUnit> {
 	public HashMap<Integer, Long> getSonarIds() {
 		return sonarIds;
 	}
+	
 }

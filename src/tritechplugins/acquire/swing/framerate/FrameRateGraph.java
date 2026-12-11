@@ -19,6 +19,7 @@ import Layout.PamAxis;
 import Layout.PamAxisPanel;
 import Layout.PamFramePlots;
 import PamController.PamController;
+import PamUtils.PamCalendar;
 import PamView.PamColors;
 import PamView.PamColors.PamColor;
 import PamView.component.PamScrollBar;
@@ -94,7 +95,7 @@ public class FrameRateGraph {
 	}
 	
 	public void update() {
-		int lifeTime = frameRateDataBlock.getNaturalLifetime();
+		int lifeTime = histPanel.plotLifeTime;
 		xAxis.setRange(-lifeTime, 0);
 
 		graphAxis.repaint(200);
@@ -155,13 +156,17 @@ public class FrameRateGraph {
 			
 			long lastT = timeRange[1];
 			
+			long fst = dataCopy.get(0).getTimeMilliseconds();
+			long lst = dataCopy.get(dataCopy.size()-1).getTimeMilliseconds();
+//			System.out.printf("%d mills data available from %s to %s at %s from %s to %s\n", lst-fst, PamCalendar.formatTime(fst), PamCalendar.formatTime(lst),
+//					PamCalendar.formatTime(System.currentTimeMillis()), PamCalendar.formatTime(timeRange[0]), PamCalendar.formatTime(timeRange[1]));
 			
 			
 			long prevT = timeRange[0]; //dataCopy.get(0).getTimeMilliseconds();
 			int prevX=-1, prevY=-1;
 			g.setColor(PamColors.getInstance().getWhaleColor(0));
 			double dt = 0;
-			for (int i = 1; i < dataCopy.size(); i++) {
+			for (int i = 0; i < dataCopy.size(); i++) {
 				long t = dataCopy.get(i).getTimeMilliseconds();
 				if (t < timeRange[0]-1000 || t > timeRange[1]+1000) {
 					continue;
@@ -170,7 +175,7 @@ public class FrameRateGraph {
 				int x = (int) xAxis.getPosition((axT)/1000.);
 				dt = (t-prevT)/1000.;
 				int y = (int) yAxis.getPosition(dt);
-				if (prevX >= 0) {
+				if (prevX >= 0 & i > 1) {
 					g.drawLine(prevX, prevY, x, y);
 				}
 				prevX = x;
@@ -244,7 +249,8 @@ public class FrameRateGraph {
 				return r;
 			}
 			r[1] = last.getTimeMilliseconds();
-			r[0] = r[1] - frameRateDataBlock.getNaturalLifetime();
+//			r[0] = r[1] - frameRateDataBlock.getNaturalLifetimeMillis();
+			r[0] = r[1] - histPanel.plotLifeTime * 1000;
 			return r;
 		}
 	}

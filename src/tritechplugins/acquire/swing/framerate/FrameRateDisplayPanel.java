@@ -50,7 +50,7 @@ public class FrameRateDisplayPanel implements UserDisplayComponent, Configuratio
 	
 	private FrameRateDataBlock frameRateDataBlock;
 	
-	private int plotLifeTime = 60;
+	protected int plotLifeTime = 60;
 	
 	private JSplitPane splitPane;
 
