@@ -241,6 +241,9 @@ public class TritechAcquisition extends RawInputControlledUnit implements PamSet
 			double[] pos = {peakX, peakY};
 			return pos;
 		}
+		if (sonarPosition.isFlipLR()) {
+			peakX = -peakX;
+		}
 		double rX = peakX;
 		double rY = peakY;
 		if (sonarPosition.getHead() != 0) {

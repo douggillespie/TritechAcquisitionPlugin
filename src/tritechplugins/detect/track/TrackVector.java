@@ -47,13 +47,22 @@ public class TrackVector extends PamVector {
 		return len / getSeconds();
 	}
 	
-	/**
-	 * Get the heading direction relative to the sonar zero 
-	 * angle, which is straight up (pseudo north). 
-	 * @return relative heading (-180 < heading <= 180)
-	 */
+
+	@Override
 	public double getHeading() {
-		double angle = Math.toDegrees(Math.atan2(this.getElement(0), this.getElement(1)));
+		double headRadians = super.getHeading();
+		return headRadians;
+//		double angle = Math.toDegrees(Math.atan2(this.getElement(0), this.getElement(1)));
+//		angle = PamUtils.constrainedAngle(angle, 180);
+//		return angle;
+	}
+	
+	/*
+	 * Get abs heading in degrees relative to N. 
+	 */
+	public double getHeadingDegrees() {
+//		double angle = Math.toDegrees(Math.atan2(this.getElement(1), this.getElement(0)));
+		double angle = Math.toDegrees(getHeading());
 		angle = PamUtils.constrainedAngle(angle, 180);
 		return angle;
 	}
@@ -64,7 +73,7 @@ public class TrackVector extends PamVector {
 	 * @return relative heading (-180 < heading <= 180)
 	 */
 	public double getRelativeHeading(double relativeTo) {
-		double head = getHeading()-relativeTo;
+		double head = getHeadingDegrees()-relativeTo;
 		return PamUtils.constrainedAngle(head, 180);
 	}
 

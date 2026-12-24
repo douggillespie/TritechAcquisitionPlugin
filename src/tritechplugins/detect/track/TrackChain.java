@@ -112,7 +112,8 @@ public class TrackChain {
 	
 	/**
 	 * Get a direction vector for the track. This also includes
-	 * times, so can be used to extrapolate. 
+	 * times, so can be used to extrapolate. Note that this is now
+	 * the absolute vector following rotations, transformations, etc 
 	 * @return direction vector. 
 	 */
 	public TrackVector getTrackVector() {
