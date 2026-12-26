@@ -15,12 +15,14 @@ import PamUtils.LatLong;
 import PamView.GeneralProjector;
 import PamView.GeneralProjector.ParameterType;
 import PamView.GeneralProjector.ParameterUnits;
+import PamView.HoverData;
 import PamView.PamKeyItem;
 import PamView.PamSymbol;
 import PamView.PamSymbolType;
 import PamView.PanelOverlayDraw;
 import PamView.symbol.PamSymbolChooser;
 import PamguardMVC.PamDataUnit;
+import PamguardMVC.superdet.SuperDetection;
 import tritechgemini.detect.DetectedRegion;
 import tritechplugins.acquire.SonarPosition;
 import tritechplugins.acquire.TritechAcquisition;
@@ -159,9 +161,22 @@ public class RegionOverlayDraw extends SonarOverlayDraw {
 		g.drawPolygon(x, y, 4);
 
 		Shape shape = new Polygon(x, y, 4);
-		mapProj.addHoverData(shape, regionDataUnit);
+		HoverData hd = mapProj.addHoverData(shape, regionDataUnit);
+		setMarkedDetection(hd, regionDataUnit);
 		
 		return null;
+	}
+	
+	/**
+	 * Set the super detection as the thing to be used in marks. 
+	 * @param hd
+	 * @param regionDataUnit
+	 */
+	private void setMarkedDetection(HoverData hd, RegionDataUnit regionDataUnit) {
+		SuperDetection track = regionDataUnit.getSuperDetection(TrackLinkDataUnit.class);
+		if (hd != null && track != null) {
+			hd.setMarkedDataUnit(track);
+		}
 	}
 
 	private Rectangle drawMapSymbol(Graphics g, RegionDataUnit regionDataUnit, 
@@ -178,7 +193,8 @@ public class RegionOverlayDraw extends SonarOverlayDraw {
 		Coordinate3d pos = mapProj.getCoord3d(coord);
 
 		Rectangle dr = symbol.draw(g, pos.getXYPoint());
-		mapProj.addHoverData(pos, regionDataUnit);
+		HoverData hd = mapProj.addHoverData(pos, regionDataUnit);
+		setMarkedDetection(hd, regionDataUnit);
 		return dr;
 	}
 
@@ -228,7 +244,8 @@ public class RegionOverlayDraw extends SonarOverlayDraw {
 
 		PamSymbol symbol = getPamSymbol(regionDataUnit, generalProjector);
 		
-		generalProjector.addHoverData(pos, regionDataUnit);
+		HoverData hd = generalProjector.addHoverData(pos, regionDataUnit);
+		setMarkedDetection(hd, regionDataUnit);
 		
 		return symbol.draw(g, pos.getXYPoint());
 	}
@@ -295,7 +312,8 @@ public class RegionOverlayDraw extends SonarOverlayDraw {
 		
 		Shape shape = new Polygon(xp, yp, 4);
 		
-		generalProjector.addHoverData(shape, regionDataUnit);
+		HoverData hd = generalProjector.addHoverData(shape, regionDataUnit);
+		setMarkedDetection(hd, regionDataUnit);
 		
 		return null;
 	}
@@ -357,7 +375,8 @@ public class RegionOverlayDraw extends SonarOverlayDraw {
 		
 		Shape shape = new Polygon(xp, yp, 4);
 		
-		generalProjector.addHoverData(shape, regionDataUnit);
+		HoverData hd = generalProjector.addHoverData(shape, regionDataUnit);
+		setMarkedDetection(hd, regionDataUnit);
 		
 		return null;
 	}

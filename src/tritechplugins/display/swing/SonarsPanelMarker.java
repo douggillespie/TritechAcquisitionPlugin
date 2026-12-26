@@ -81,7 +81,7 @@ public class SonarsPanelMarker extends OverlayMarker {
 			return null;
 		}
 		/**
-		 * Bit of a fudge to use the super detections (tracks) of REgions since it's really those
+		 * Bit of a fudge to use the super detections (tracks) of Regions since it's really those
 		 * that we want to group, not the regions. 
 		 */
 		HashSet<PamDataUnit> set = new HashSet<>();
